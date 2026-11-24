@@ -1,6 +1,6 @@
 namespace Prog2_Project
 {
-    public enum DamageType
+    public enum Element
     {
         Physical = 1,
         Pyro,
