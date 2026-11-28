@@ -12,7 +12,6 @@ namespace Prog2_Project
         protected float baseAttack;
         protected bool critable;
         protected Critical crit;
-        protected ElementType? appliedElement;
 
 
         public float Health
@@ -21,6 +20,11 @@ namespace Prog2_Project
             protected set{health = Math.Clamp(value, 0, maxHealth);}
         }
         public bool IsAlive => Health > 0;
+        public ElementType? AppliedElement
+        {
+            get;
+            set;
+        }
 
 
 
@@ -30,6 +34,14 @@ namespace Prog2_Project
             Health = maxHealth;
             this.baseAttack = baseAttack;
             this.critable = critable;
+        }
+
+        public void TakeDamage(float amount)
+        {
+            if(amount > 0)
+            {
+                Health -= amount;
+            }
         }
     }
 }
