@@ -4,7 +4,6 @@ namespace Prog2_Project
     {
         ActiveTurn = 1,
         Attacking,
-        EnemyTurn,
-        Stunned
+        EnemyTurn
     }
 }
