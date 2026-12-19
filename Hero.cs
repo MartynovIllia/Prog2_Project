@@ -23,13 +23,13 @@ namespace Prog2_Project
 
         public bool UpdateEnergy(AttackType attackType)
         {
-            if(DamageSystem.GameState == GameState.PlayerTurn)
+            if(Program.CurrentState == GameState.PlayerTurn)
             {
                 EnergyAmount += 3;
                 return false;
             }
 
-            if(DamageSystem.GameState == GameState.Attacking)
+            if(Program.CurrentState == GameState.Attacking)
             {
                 if(EnergyAmount >= (int)attackType)
                 {
