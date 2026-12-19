@@ -25,6 +25,15 @@ namespace Prog2_Project
             get;
             set;
         }
+        public Critical Crit
+        {
+            get{return crit;}
+            set{crit = value;}
+        }
+        public bool Critable
+        {
+            get{return critable;}
+        }
 
 
 
