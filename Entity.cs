@@ -11,6 +11,10 @@ namespace Prog2_Project
     {
         
         protected string name = "";
+        public string Name
+        {
+            get{return name;}
+        }
         public Entity(string name)
         {
             this.name = name;

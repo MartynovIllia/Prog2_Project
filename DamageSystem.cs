@@ -11,7 +11,7 @@ namespace Prog2_Project
     {
         public static GameState GameState {get; set;} = GameState.Menu;
 
-        public static float Damage(float damage, ElementType attackElement, Combatant attacker, Combatant target)
+        public static float Damage(float damage, ElementType? attackElement, Combatant attacker, Combatant target)
         {
             if(attacker is not Hero && target is not Hero)
             {
@@ -44,7 +44,7 @@ namespace Prog2_Project
                 Freeze(attacker, target);
                 return damage;
             }
-            else if(target.AppliedElement == null)
+            else if(target.AppliedElement == null && attackElement != null)
             {
                 target.AppliedElement = attackElement;
                 return damage;
