@@ -9,8 +9,6 @@ namespace Prog2_Project
 {
     public static class DamageSystem
     {
-        public static GameState GameState {get; set;} = GameState.Menu;
-
         public static float Damage(float damage, ElementType? attackElement, Combatant attacker, Combatant target)
         {
             if(attacker is not Hero && target is not Hero)
@@ -58,13 +56,13 @@ namespace Prog2_Project
         private static void Freeze(Combatant attacker, Combatant target)
         {
             target.AppliedElement = ElementType.Cryo;
-            if (attacker is Hero && GameState == GameState.PlayerTurn)
+            if (attacker is Hero && Program.CurrentState == GameState.PlayerTurn)
             {
-                GameState = GameState.PlayerTurn;
+                Program.CurrentState = GameState.PlayerTurn;
             }
-            else if (target is Hero && GameState == GameState.EnemyTurn)
+            else if (target is Hero && Program.CurrentState == GameState.EnemyTurn)
             {
-                GameState = GameState.EnemyTurn;
+                Program.CurrentState = GameState.EnemyTurn;
             }
         }
 

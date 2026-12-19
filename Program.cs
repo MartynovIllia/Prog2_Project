@@ -1,2 +1,12 @@
-﻿// See https://aka.ms/new-console-template for more information
-Console.WriteLine("Hello, World!");
+﻿namespace Prog2_Project
+{
+    class Program
+    {
+        public static GameState CurrentState {get; set;} = GameState.Menu;
+
+        static void Main(string[] args)
+        {
+            
+        }
+    }
+}
