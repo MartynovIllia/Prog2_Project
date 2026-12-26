@@ -5,7 +5,6 @@ namespace Prog2_Project
         Menu,
         PlayerTurn,
         EnemyTurn, 
-        Attacking,
         GameOver
     }
 }
