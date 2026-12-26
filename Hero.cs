@@ -1,13 +1,11 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-
 namespace Prog2_Project
 {
-    public abstract class Hero : Combatant
+    public abstract class Hero : Combatant, IResistable
     {
         private float energy;
+        private float normalAttackScaler;
+        private float elementalSkillScaler;
+        private float elementalBurstScaler;
 
         public float EnergyAmount
         {
@@ -17,36 +15,59 @@ namespace Prog2_Project
                 energy = Math.Clamp(value, 0, 10);
             }
         }
-        public Hero(string name, float maxHealth, float baseAttack, bool critable) : base(name, maxHealth, baseAttack, critable)
+        public float NormalAttackScaler
         {
+            get{return normalAttackScaler;}
+            set{normalAttackScaler = Math.Clamp(value, 0.01f, 1000f);}
+        }
+        public float ElementalSkillScaler
+        {
+            get{return elementalSkillScaler;}
+            set{elementalSkillScaler = Math.Clamp(value, 0.01f, 1000f);}
+        }
+        public float ElementalBurstScaler
+        {
+            get{return elementalBurstScaler;}
+            set{elementalBurstScaler = Math.Clamp(value, 0.01f, 1000f);}
+        }
+        public float Resistance{get; protected set;}
+        public Hero(string name, float maxHealth, float baseAttack, Critical crit, float normalAttackScaler, float elementalSkillScaler, float elementalBurstScaler, float resistance) 
+        : base(name, maxHealth, baseAttack, crit)
+        {
+            NormalAttackScaler = normalAttackScaler;
+            ElementalSkillScaler = elementalSkillScaler;
+            ElementalBurstScaler = elementalBurstScaler;
+            Resistance = Math.Clamp(resistance, 0f, 0.99f);
+            EnergyAmount = 5;
         }
 
-        public bool UpdateEnergy(AttackType attackType)
+        public bool CheckEnergy(AttackType attackType)
         {
-            if(Program.CurrentState == GameState.PlayerTurn)
+            if(EnergyAmount >= (int)attackType)
             {
-                EnergyAmount += 3;
+                EnergyAmount -= (int)attackType;
+                return true;
+            }
+            else
+            {
                 return false;
             }
+        }
+        public void Resist(float recievedDamage)
+        {
+            float reducedDamage = recievedDamage * (1f - Resistance);
+            base.TakeDamage(reducedDamage);
+        }
+        public override void TakeDamage(float amount)
+        {
+            Resist(amount);
+        }
 
-            if(Program.CurrentState == GameState.Attacking)
-            {
-                if(EnergyAmount >= (int)attackType)
-                {
-                    EnergyAmount -= (int)attackType;
-                    return true;
-                }
-                else
-                {
-                    return false;
-                }
-            }
-            return false;
         }
 
         public abstract void NormalAttack(Combatant target);
-        public abstract void ElementalSkill(Combatant target, ElementType attackElement);
-        public abstract void ElementalBurst(Combatant target, ElementType attackElement);
+        public abstract void ElementalSkill(Combatant target);
+        public abstract void ElementalBurst(Combatant target);
 
     }
 }
