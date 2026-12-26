@@ -58,8 +58,6 @@ namespace Prog2_Project
 
             if(CurrentState == GameState.PlayerTurn)
             {
-                activeCharacter.EnergyAmount += 3;
-
                 Console.WriteLine("\nVälj handling: [1] Normal Attack  [2] Skill (Pyro/Hydro)  [3] Burst (Hydro/Cryo)  [4] Byt hjälte");
                 string? input = Console.ReadLine();
 
@@ -181,6 +179,7 @@ namespace Prog2_Project
         }
         private void EndEnemyTurn()
         {
+            activeCharacter.EnergyAmount += 3;
              if (SkipNextTurn)
             {
                 SkipNextTurn = false;
