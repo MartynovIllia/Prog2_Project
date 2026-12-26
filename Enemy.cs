@@ -1,8 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-
 namespace Prog2_Project
 {
     public abstract class Enemy : Combatant
@@ -17,7 +12,7 @@ namespace Prog2_Project
             null // Attack utan element
             
         };
-        protected float damageScaler;
+        private float damageScaler;
 
         public float DamageScaler
         {
@@ -28,7 +23,7 @@ namespace Prog2_Project
             }
         }
         
-        public Enemy(string name, float maxHealth, float baseAttack, float damageScaler, bool critable) : base(name, maxHealth, baseAttack, critable)
+        public Enemy(string name, float maxHealth, float baseAttack, float damageScaler, Critical? crit) : base(name, maxHealth, baseAttack, crit)
         {
             DamageScaler = damageScaler;
         }
