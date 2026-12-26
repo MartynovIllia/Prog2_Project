@@ -1,10 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Diagnostics.Tracing;
-using System.Linq;
-using System.Runtime.CompilerServices;
-using System.Threading.Tasks;
-
 namespace Prog2_Project
 {
     public static class DamageSystem
@@ -23,18 +16,22 @@ namespace Prog2_Project
 
             if(target.AppliedElement == ElementType.Pyro && attackElement == ElementType.Hydro)
             {
+                GameEngine.AddLog("VAPORIZE");
                 return ForwardReaction(ref damage, target);
             }
             else if(target.AppliedElement == ElementType.Hydro && attackElement == ElementType.Pyro)
             {
+                GameEngine.AddLog("VAPORIZE");
                 return ReverseReaction(ref damage, target);
             }
             else if(target.AppliedElement == ElementType.Cryo && attackElement == ElementType.Pyro)
             {
+                GameEngine.AddLog("MELT");
                 return ForwardReaction(ref damage, target);
             }
             else if(target.AppliedElement == ElementType.Pyro && attackElement == ElementType.Cryo)
             {
+                GameEngine.AddLog("MELT");
                 return ReverseReaction(ref damage, target);
             }
             else if((target.AppliedElement == ElementType.Cryo && attackElement == ElementType.Hydro) || (target.AppliedElement == ElementType.Hydro && attackElement == ElementType.Cryo))
@@ -56,14 +53,9 @@ namespace Prog2_Project
         private static void Freeze(Combatant attacker, Combatant target)
         {
             target.AppliedElement = ElementType.Cryo;
-            if (attacker is Hero && Program.CurrentState == GameState.PlayerTurn)
-            {
-                Program.CurrentState = GameState.PlayerTurn;
-            }
-            else if (target is Hero && Program.CurrentState == GameState.EnemyTurn)
-            {
-                Program.CurrentState = GameState.EnemyTurn;
-            }
+            GameEngine.SkipNextTurn = true;
+            GameEngine.AddLog("FREEZE");
+            Console.WriteLine($"❄️ {target.Name} blev fryst och missar nästa tur!");
         }
 
         private static float ForwardReaction(ref float damage, Combatant target)

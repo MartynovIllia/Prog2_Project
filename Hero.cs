@@ -57,12 +57,18 @@ namespace Prog2_Project
         {
             float reducedDamage = recievedDamage * (1f - Resistance);
             base.TakeDamage(reducedDamage);
+            GameEngine.AddLog($"{Name} tog {reducedDamage:0} skada!");
         }
         public override void TakeDamage(float amount)
         {
             Resist(amount);
         }
 
+        public override void Draw()
+        {
+            Console.WriteLine($"{Health}/{maxHealth} hp");
+            Console.WriteLine($"{EnergyAmount}/10 energy");
+            Console.WriteLine($"{AppliedElement} is applied");
         }
 
         public abstract void NormalAttack(Combatant target);

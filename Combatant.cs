@@ -29,6 +29,9 @@ namespace Prog2_Project
             get{return crit != null;}
         }
 
+        public virtual void Update(){ }
+        public virtual void Draw(){ } 
+
 
 
         public Combatant(string name, float maxHealth, float baseAttack, Critical? crit) : base(name)
@@ -44,6 +47,7 @@ namespace Prog2_Project
             if(amount > 0)
             {
                 Health -= amount;
+                GameEngine.AddLog($"{Name} tog {amount:0} skada!");
             }
         }
     }

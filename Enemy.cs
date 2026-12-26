@@ -41,8 +41,7 @@ namespace Prog2_Project
             else
             {
                 elementText = "Physical";
-            } 
-            Console.WriteLine($"{Name} attackerar {target.Name} och gör {damage} {elementText}skada!");
+            }
             
         }
     }

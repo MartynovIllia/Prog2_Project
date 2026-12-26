@@ -66,7 +66,8 @@ namespace Prog2_Project
             Random chance = new Random();
             if(critChance > chance.Next(0,101))
             {
-                AttackDamage *= critDamage;
+                GameEngine.AddLog("CRIT");
+                AttackDamage *= 1 + critDamage/100f;
             }
             return AttackDamage;
         }
