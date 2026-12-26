@@ -57,7 +57,6 @@ namespace Prog2_Project
         {
             float reducedDamage = recievedDamage * (1f - Resistance);
             base.TakeDamage(reducedDamage);
-            GameEngine.AddLog($"{Name} tog {reducedDamage:0} skada!");
         }
         public override void TakeDamage(float amount)
         {
