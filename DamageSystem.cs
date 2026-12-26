@@ -55,7 +55,7 @@ namespace Prog2_Project
             target.AppliedElement = ElementType.Cryo;
             GameEngine.SkipNextTurn = true;
             GameEngine.AddLog("FREEZE");
-            Console.WriteLine($"❄️ {target.Name} blev fryst och missar nästa tur!");
+            GameEngine.AddLog($"{target.Name} blev fryst och missar nästa tur!");
         }
 
         private static float ForwardReaction(ref float damage, Combatant target)
