@@ -1,17 +1,11 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-
 namespace Prog2_Project
 {
-    public class Combatant : Entity
+    public abstract class Combatant : Entity
     {
         private float health;
         protected float maxHealth;
         protected float baseAttack;
-        protected bool critable;
-        protected Critical crit;
+        protected Critical? crit;
 
 
         public float Health
@@ -32,20 +26,20 @@ namespace Prog2_Project
         }
         public bool Critable
         {
-            get{return critable;}
+            get{return crit != null;}
         }
 
 
 
-        public Combatant(string name, float maxHealth, float baseAttack, bool critable) : base(name)
+        public Combatant(string name, float maxHealth, float baseAttack, Critical? crit) : base(name)
         {
             this.maxHealth = maxHealth;
             Health = maxHealth;
             this.baseAttack = baseAttack;
-            this.critable = critable;
+            this.crit = crit;
         }
 
-        public void TakeDamage(float amount)
+        public virtual void TakeDamage(float amount)
         {
             if(amount > 0)
             {
